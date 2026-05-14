@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  /* Tailwind v4: ห้ามใส่คอมม่าปิดท้าย */
+  --color-brand-50: #ede9ff;
+  --color-brand-100: #d4ccff;
+  --color-brand-200: #b5a8ff;
+  --color-brand-300: #9078ff;
+  --color-brand-400: #7050f0;
+  --color-brand-500: #5b30e0;
+  --color-brand-600: #4a20cc;
+  --color-brand-700: #3b18ab;
+  --color-brand-800: #2d118a;
+  --color-brand-900: #1e0a69;
+
+  --font-sans: "DM Sans", sans-serif;
+}
+
+/* ล้างสไตล์ที่ทำให้จอเบี้ยว */
+@layer base {
+  *, ::before, ::after {
+    box-sizing: border-box;
+  }
+
+  /* บังคับให้หน้าเว็บขยายเต็มจอจริงๆ */
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #f9fafb; /* bg-gray-50 */
+  }
+
+  #app {
+    width: 100% !important;
+    max-width: none !important; /* ปลดล็อค 1280px */
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-brand-600 text-white font-semibold px-5 py-2.5 rounded-2xl transition-all cursor-pointer border-none;
+  }
+  .btn-outline {
+    @apply border border-gray-300 bg-white text-gray-800 font-semibold px-5 py-2.5 rounded-2xl transition-all cursor-pointer;
+  }
+  .card {
+    @apply bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden;
+  }
+}
